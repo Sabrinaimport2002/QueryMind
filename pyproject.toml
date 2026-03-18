@@ -1,0 +1,109 @@
+
+[project]
+name = "QueryMind"
+version = "0.0.1"
+description = "Chatbot inteligente com agente RAG usando LangGraph"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Sabrina Vitória", email = "sabrinaimport2002@gmail.com" }]
+requires-python = ">=3.13"
+dependencies = [
+    "langchain[openai]>=1.2.11",
+    "langgraph>=0.4.0",
+    "langchain-chroma>=0.2.0",
+    "langchain-community>=0.3.0",
+    "python-dotenv>=1.1.0",
+    "rich>=14.0.0",
+    "pyodbc>=5.3.0",
+    "sqlalchemy>=2.0.48"
+]
+
+[project.urls]
+# Documentation = "https://example.org"
+# Repository = "https://github.com/me/spam.git"
+
+[project.optional-dependencies]
+dev = ["ruff", "pyright", "pytest", "pytest-xdist"]
+
+[project.scripts]
+QueryMind = "main:main"
+
+# ============================
+# Lint e formatação (Ruff)
+# ============================
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+fix = true
+show-fixes = true
+indent-width = 4
+exclude = ["venv", ".venv", "env", ".env", "node_modules", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "T201", 
+    "COM812", 
+    "INP001", 
+    "D", 
+    "ANN401", 
+    "ERA001", 
+    "A004", 
+    "ARG001",
+    "TRY300",
+    "BLE001",
+    "E501",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["ANN201", "S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.ruff.lint.isort]
+known-first-party = ["agent", "rag", "prompts", "config"]
+
+
+# ============================
+# Tipagem (Pyright)
+# ============================
+[tool.pyright]
+typeCheckingMode = "standard"
+pythonVersion = "3.13"
+include = ["src", 'tests']
+exclude = [
+    "**/venv",
+    "**/.venv",
+    "**/env",
+    "**/.env",
+    "**/node_modules",
+    "**/__pycache__",
+    ]
+venv = ".venv"
+venvPath = "."
+executionEnvironments = [{ root = "src" }]
+
+# ============================
+# Testes (Pytest)
+# ============================
+[tool.pytest.ini_options]
+addopts = "-s --color=yes --tb=short"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+
+# ============================
+# Build e Setuptools
+# ============================
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
